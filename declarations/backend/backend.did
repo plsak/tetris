@@ -1,0 +1,46 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = record {name: text;};
+type UserInfo = 
+ record {
+   approval: ApprovalStatus;
+   "principal": principal;
+   role: UserRole;
+ };
+type Time = int;
+type ScoreEntry = 
+ record {
+   displayName: text;
+   "principal": principal;
+   score: nat;
+   timestamp: Time;
+ };
+type ApprovalStatus = 
+ variant {
+   approved;
+   pending;
+   rejected;
+ };
+service : {
+  assignRole: (user: principal, newRole: UserRole) -> ();
+  getApprovalStatus: (user: principal) -> (ApprovalStatus) query;
+  getCurrentUserApprovalStatus: () -> (ApprovalStatus) query;
+  getCurrentUserRole: () -> (UserRole) query;
+  getGameStartCount: () -> (nat) query;
+  getLeaderboard: () -> (vec ScoreEntry) query;
+  getTopScores: (limit: nat) -> (vec ScoreEntry) query;
+  getUserHighScore: (user: principal) -> (opt nat) query;
+  getUserProfile: () -> (opt UserProfile) query;
+  getUserScores: (user: principal) -> (vec ScoreEntry) query;
+  incrementGameStartCount: () -> ();
+  initializeAuth: () -> ();
+  isCurrentUserAdmin: () -> (bool) query;
+  listUsers: () -> (vec UserInfo) query;
+  saveScore: (score: nat) -> ();
+  saveUserProfile: (profile: UserProfile) -> ();
+  setApproval: (user: principal, approval: ApprovalStatus) -> ();
+}
